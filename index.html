@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema TION LANCHES - Completo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET E VARIÁVEIS GLOBAIS ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --primary-red: #e63946;
+  --secondary-red: #b30000;
+  --accent-yellow: #ffd166;
+  --dark-bg: #121212;
+  --card-bg: #1e1e1e;
+  --text-light: #f8f9fa;
+  --text-gray: #adb5bd;
+  --gradient-red: linear-gradient(135deg, #e63946, #b30000);
+  --gradient-yellow: linear-gradient(135deg, #ffd166, #ff9e00);
+  --success-green: #2ecc71;
+  --warning-orange: #e67e22;
+  --info-blue: #3498db;
+  --purple: #9b59b6;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a0a 0%, #2c0505 50%, #0a0a0a 100%);
+  min-height: 100vh;
+  color: var(--text-light);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== ESTILOS COMPARTILHADOS ===== */
+.hidden {
+  display: none !important;
+}
+
+.btn-primary {
+  background: var(--gradient-red);
+  border: none;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== TELAS DE LOGIN E CADASTRO ===== */
+.auth-container {
+  width: 100%;
+  max-width: 450px;
+  background: var(--dark-bg);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.auth-header {
+  background: var(--gradient-red);
+  padding: 25px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 26px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+}
+
+.auth-header i {
+  font-size: 28px;
+}
+
+.auth-body {
+  padding: 30px;
+}
+
+.tab-selector {
+  display: flex;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.tab-option {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.tab-option.active {
+  background: var(--primary-red);
+  color: white;
+}
+
+.tab-option:hover {
+  background: rgba(230, 57, 70, 0.2);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+.form-group input, 
+.form-group select {
+  padding: 15px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.auth-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--text-gray);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.privacy-link {
+  color: var(--accent-yellow);
+  text-decoration: none;
+  margin-top: 15px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.privacy-link:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  color: var(--primary-red);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(230, 57, 70, 0.1);
+  border-radius: 8px;
+  display: none;
+}
+
+.success-message {
+  color: var(--success-green);
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(46, 204, 113, 0.1);
+  border-radius: 8px;
+  display: none;
+}
+
+/* ===== APP DO CLIENTE - TION LANCHES ===== */
+.app {
+  width: 100%;
+  max-width: 390px;
+  height: 700px;
+  background: var(--dark-bg);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* CABEÇALHO */
+.header {
+  background: var(--gradient-red);
+  padding: 18px 15px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 22px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+  position: relative;
+  z-index: 10;
+}
+
+.header i {
+  font-size: 24px;
+}
+
+.header-chat-btn {
+  position: absolute;
+  right: 15px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+}
+
+/* TELA PRINCIPAL */
+.screen {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ANIMAÇÃO DE CARREGAMENTO */
+.loading {
+  text-align: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: rgba(255, 209, 102, 0.1);
+  border-radius: 15px;
+  font-weight: 500;
+  color: var(--accent-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  animation: pulse 2s infinite alternate;
+}
+
+.loading i {
+  font-size: 20px;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ÁREA DE CHAT */
+.chat {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg {
+  padding: 12px 16px;
+  border-radius: 18px;
+  margin: 8px 0;
+  max-width: 85%;
+  line-height: 1.4;
+  font-size: 14px;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+.cliente {
+  background: var(--gradient-yellow);
+  color: #000;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 3px 8px rgba(255, 209, 102, 0.3);
+}
+
+.vendedor {
+  background: rgba(230, 57, 70, 0.15);
+  color: var(--text-light);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  border-bottom-left-radius: 5px;
+  align-self: flex-start;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CATÁLOGO */
+.catalogo {
+  margin-top: 25px;
+}
+
+.catalogo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary-red);
+}
+
+.catalogo-header h3 {
+  color: var(--accent-yellow);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalogo-count {
+  background: var(--primary-red);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CARDS DE PRODUTOS */
+.produtos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.produto-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.produto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.produto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gradient-red);
+}
+
+.produto-card h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+.produto-card p {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.produto-preco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.preco {
+  color: var(--accent-yellow);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.btn-add {
+  background: var(--primary-red);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-add:hover {
+  background: var(--secondary-red);
+  transform: scale(1.1);
+}
+
+/* DESTAQUE DO DIA */
+.destaque {
+  background: linear-gradient(to right, rgba(230, 57, 70, 0.1), rgba(255, 209, 102, 0.1));
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 209, 102, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.destaque::after {
+  content: '🔥 OFERTA ESPECIAL';
+  position: absolute;
+  top: 10px;
+  right: -30px;
+  background: var(--gradient-yellow);
+  color: #000;
+  padding: 5px 35px;
+  font-size: 12px;
+  font-weight: 700;
+  transform: rotate(45deg);
+}
+
+.destaque h4 {
+  color: var(--accent-yellow);
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.destaque p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.destaque-preco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preco-antigo {
+  text-decoration: line-through;
+  color: var(--text-gray);
+  font-size: 14px;
+}
+
+.preco-novo {
+  color: var(--accent-yellow);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+/* AVALIAÇÃO */
+.avaliacao {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.avaliacao p {
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.estrelas {
+  color: var(--accent-yellow);
+  font-size: 24px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.avaliacao-info {
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+/* RODAPÉ COM INPUT */
+.footer {
+  display: flex;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 10px;
+}
+
+.footer input {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.footer input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px var(--primary-red);
+}
+
+.footer button {
+  background: var(--gradient-red);
+  border: none;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+}
+
+/* CRIAÇÃO DO APP */
+.creator {
+  text-align: center;
+  padding: 12px 15px;
+  background: rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  color: var(--text-gray);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.creator strong {
+  color: var(--accent-yellow);
+  font-weight: 600;
+}
+
+/* ===== PAINEL ADMINISTRATIVO ===== */
+.admin-container {
+  display: flex;
+  height: 700px;
+  max-width: 1200px;
+  width: 100%;
+  background: var(--dark-bg);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: var(--dark-bg);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.admin-header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+
+.admin-header h1 {
+  font-size: 22px;
+  color: var(--accent-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.user-info {
+  padding: 15px 20px;
+  background: rgba(255, 209, 102, 0.1);
+  margin: 0 15px 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.user-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.user-info p {
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+.nav-menu {
+  flex: 1;
+  padding: 0 15px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--text-gray);
+}
+
+.nav-item.active, .nav-item:hover {
+  background: var(--primary-red);
+  color: white;
+}
+
+.nav-item i {
+  width: 20px;
+  text-align: center;
+}
+
+.logout-btn {
+  margin: 20px 15px 0;
+  padding: 15px;
+  background: rgba(230, 57, 70, 0.2);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  color: var(--primary-red);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background: var(--primary-red);
+  color: white;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.top-bar {
+  padding: 20px 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-container {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 15px 25px;
+  border-radius: 12px;
+  min-width: 150px;
+  border-left: 4px solid var(--primary-red);
+}
+
+.stat-card h4 {
+  font-size: 12px;
+  color: var(--text-gray);
+  margin-bottom: 5px;
+}
+
+.stat-card .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+.content-area {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.section {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(230, 57, 70, 0.3);
+}
+
+.section-header h2 {
+  font-size: 20px;
+  color: var(--accent-yellow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* PEDIDOS EM TEMPO REAL */
+.pedidos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pedido-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+}
+
+.pedido-card.novo {
+  border-left: 4px solid var(--success-green);
+  animation: pulse-border 2s infinite;
+}
+
+.pedido-card.em-preparo {
+  border-left: 4px solid var(--warning-orange);
+}
+
+.pedido-card.pronto {
+  border-left: 4px solid var(--info-blue);
+}
+
+.pedido-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.pedido-id {
+  font-size: 14px;
+  color: var(--text-gray);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.pedido-status {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.status-novo {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+}
+
+.status-preparo {
+  background: rgba(230, 126, 34, 0.2);
+  color: #e67e22;
+}
+
+.status-pronto {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+}
+
+.pedido-cliente {
+  margin-bottom: 15px;
+}
+
+.pedido-cliente h4 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.pedido-cliente p {
+  font-size: 13px;
+  color: var(--text-gray);
+}
+
+.pedido-itens {
+  margin-bottom: 15px;
+}
+
+.pedido-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+}
+
+.pedido-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-yellow);
+  padding-top: 10px;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.pedido-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-aceitar {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+}
+
+.btn-aceitar:hover {
+  background: #2ecc71;
+  color: white;
+}
+
+.btn-pronto {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+}
+
+.btn-pronto:hover {
+  background: #3498db;
+  color: white;
+}
+
+.btn-entregar {
+  background: rgba(155, 89, 182, 0.2);
+  color: #9b59b6;
+}
+
+.btn-entregar:hover {
+  background: #9b59b6;
+  color: white;
+}
+
+/* CHAT COM CLIENTES */
+.chat-container {
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 15px;
+  background: rgba(230, 57, 70, 0.1);
+  border-radius: 12px 12px 0 0;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.chat-message {
+  margin-bottom: 15px;
+  max-width: 80%;
+}
+
+.message-cliente {
+  background: rgba(255, 209, 102, 0.2);
+  padding: 12px 16px;
+  border-radius: 18px;
+  border-bottom-left-radius: 5px;
+  margin-right: auto;
+  border: 1px solid rgba(255, 209, 102, 0.3);
+}
+
+.message-suporte {
+  background: rgba(230, 57, 70, 0.2);
+  padding: 12px 16px;
+  border-radius: 18px;
+  border-bottom-right-radius: 5px;
+  margin-left: auto;
+  border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0 0 12px 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.chat-input button {
+  background: var(--gradient-red);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* GERENCIAMENTO DE PRODUTOS */
+.produtos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.produtos-table th {
+  text-align: left;
+  padding: 15px;
+  background: rgba(230, 57, 70, 0.2);
+  color: var(--accent-yellow);
+  font-weight: 600;
+}
+
+.produtos-table td {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.produto-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit, .btn-delete {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-edit {
+  background: rgba(52, 152, 219, 0.2);
+  color: #3498db;
+}
+
+.btn-delete {
+  background: rgba(231, 76, 60, 0.2);
+  color: #e74c3c;
+}
+
+/* MODAIS */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* BOTÕES FLUTUANTES (CLIENTE) */
+.botao-chat-flutuante, .botao-avaliacao-flutuante {
+  position: fixed;
+  right: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  transition: all 0.3s;
+}
+
+.botao-chat-flutuante {
+  bottom: 20px;
+  background: var(--gradient-red);
+  width: 60px;
+  height: 60px;
+  animation: pulse 2s infinite;
+}
+
+.botao-avaliacao-flutuante {
+  bottom: 90px;
+  background: var(--gradient-yellow);
+  width: 50px;
+  height: 50px;
+  color: #000;
+}
+
+.botao-chat-flutuante:hover, .botao-avaliacao-flutuante:hover {
+  transform: scale(1.1);
+}
+
+/* CHAT SUPORTE MODAL */
+.chat-suporte-modal {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 350px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 1000;
+  border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+/* MODAL AVALIAÇÃO */
+.avaliacao-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+/* ANIMAÇÕES */
+@keyframes pulse-border {
+  0%, 100% { border-left-color: var(--success-green); }
+  50% { border-left-color: rgba(46, 204, 113, 0.5); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 420px) {
+  .app {
+    height: 100vh;
+    max-height: 700px;
+    border-radius: 0;
+  }
+  
+  .produtos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-container {
+    width: 95%;
+  }
+  
+  .admin-container {
+    flex-direction: column;
+    height: 100vh;
+    border-radius: 0;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+  }
+  
+  .nav-menu {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px;
+  }
+  
+  .nav-item {
+    flex-shrink: 0;
+  }
+  
+  .stats-container {
+    flex-wrap: wrap;
+  }
+  
+  .chat-suporte-modal {
+    width: 95%;
+    right: 2.5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- TELA DE AUTENTICAÇÃO (inicialmente visível) -->
+<div id="authScreen">
+  <div class="auth-container">
+    <div class="auth-header">
+      <i class="fas fa-hamburger"></i>
+      TION PLATFORM
+      <i class="fas fa-bolt"></i>
+    </div>
+    
+    <div class="auth-body">
+      <div class="tab-selector">
+        <div class="tab-option active" id="tab-login">
+          <i class="fas fa-sign-in-alt"></i> Entrar
+        </div>
+        <div class="tab-option" id="tab-cadastro">
+          <i class="fas fa-user-plus"></i> Cadastrar
+        </div>
+      </div>
+      
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form class="auth-form" id="loginForm">
+        <div class="app-selector" style="margin-bottom: 20px;">
+          <div class="tab-option active" id="option-cliente-login" style="padding: 10px;">
+            <i class="fas fa-user"></i> Cliente
+          </div>
+          <div class="tab-option" id="option-suporte-login" style="padding: 10px;">
+            <i class="fas fa-headset"></i> Suporte
+          </div>
+        </div>
+        
+        <div class="form-group" id="loginTypeGroup">
+          <label for="loginType">Tipo de Login</label>
+          <select id="loginType">
+            <option value="telefone">Número de Telefone</option>
+            <option value="cpf">CPF</option>
+            <option value="email">E-mail</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginIdentifier" id="loginIdentifierLabel">Número de Telefone</label>
+          <input type="text" id="loginIdentifier" placeholder="Digite seu telefone com DDD" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" placeholder="Digite sua senha" required>
+        </div>
+        
+        <div class="error-message" id="loginErrorMessage">
+          Credenciais inválidas. Tente novamente.
+        </div>
+        
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-sign-in-alt"></i>
+          ENTRAR NO SISTEMA
+        </button>
+      </form>
+      
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <form class="auth-form hidden" id="cadastroForm">
+        <div class="form-group">
+          <label for="cadastroNome">Nome Completo</label>
+          <input type="text" id="cadastroNome" placeholder="Digite seu nome completo" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cadastroTelefone">Telefone</label>
+            <input type="tel" id="cadastroTelefone" placeholder="(11) 99999-9999" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="cadastroCPF">CPF</label>
+            <input type="text" id="cadastroCPF" placeholder="123.456.789-00" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="cadastroEmail">E-mail</label>
+          <input type="email" id="cadastroEmail" placeholder="seu@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="cadastroWhatsApp">WhatsApp</label>
+          <input type="tel" id="cadastroWhatsApp" placeholder="(11) 99999-9999" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cadastroSenha">Senha</label>
+            <input type="password" id="cadastroSenha" placeholder="Digite uma senha forte" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="cadastroConfirmarSenha">Confirmar Senha</label>
+            <input type="password" id="cadastroConfirmarSenha" placeholder="Digite a senha novamente" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="cadastroEndereco">Endereço Completo</label>
+          <input type="text" id="cadastroEndereco" placeholder="Rua, Número, Bairro, Cidade" required>
+        </div>
+        
+        <div class="error-message" id="cadastroErrorMessage">
+          Erro no cadastro. Verifique os dados.
+        </div>
+        
+        <div class="success-message" id="cadastroSuccessMessage">
+          Cadastro realizado com sucesso! Você será redirecionado.
+        </div>
+        
+        <button type="submit" class="btn-primary">
+          <i class="fas fa-user-plus"></i>
+          CRIAR MINHA CONTA
+        </button>
+      </form>
+    </div>
+    
+    <div class="auth-footer">
+      <p>Sistema seguro e criptografado</p>
+      <a href="#" class="privacy-link" onclick="mostrarPoliticaPrivacidade()">
+        <i class="fas fa-shield-alt"></i> Política de Privacidade e Segurança
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- APP DO CLIENTE TION LANCHES -->
+<div id="clienteApp" class="hidden">
+  <div class="app">
+    <div class="header">
+      <i class="fas fa-hamburger"></i>
+      TION LANCHES DELIVERY
+      <i class="fas fa-bolt"></i>
+      <button class="header-chat-btn" onclick="iniciarChatSuporte()">
+        <i class="fas fa-headset"></i>
+      </button>
+    </div>
+
+    <div class="screen">
+      <div class="loading" id="loadingMessage">
+        <i class="fas fa-cookie-bite"></i>
+        Preparando as melhores ofertas para você...
+      </div>
+
+      <div class="chat">
+        <div class="msg vendedor">
+          <strong>👨‍🍳 Tion Lanches:</strong> Olá! Seja bem-vindo ao melhor delivery de lanches da região! 😋
+        </div>
+        <div class="msg cliente">
+          <strong>Você:</strong> Quero ver o cardápio completo!
+        </div>
+        <div class="msg vendedor">
+          <strong>👨‍🍳 Tion Lanches:</strong> Claro! Acabamos de atualizar nosso cardápio com promoções especiais! 👇
+        </div>
+      </div>
+
+      <div class="destaque">
+        <h4>🥪 COMBO FAMÍLIA</h4>
+        <p>2 X-Tudo + 2 X-Salada + 4 Refrigerantes 500ml</p>
+        <div class="destaque-preco">
+          <span class="preco-antigo">R$ 98,00</span>
+          <span class="preco-novo">R$ 69,90</span>
+        </div>
+      </div>
+
+      <div class="catalogo">
+        <div class="catalogo-header">
+          <h3><i class="fas fa-utensils"></i> Cardápio Premium</h3>
+          <div class="catalogo-count">8 itens</div>
+        </div>
+
+        <div class="produtos-grid">
+          <div class="produto-card">
+            <h4>🍔 X-Burguer Supremo</h4>
+            <p>Pão brioche, carne 180g, queijo cheddar, molho especial</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 18,90</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🥗 X-Salada Premium</h4>
+            <p>Carne, queijo, alface, tomate, cebola roxa, molho ranch</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 22,50</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🥓 X-Tudo Completo</h4>
+            <p>Carne dupla, bacon, ovo, presunto, queijo, salada completa</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 28,90</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🍗 Frango Crocante</h4>
+            <p>Filé de frango empanado, alface, tomate, maionese de ervas</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 21,00</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="produtos-grid">
+          <div class="produto-card">
+            <h4>🥤 Refrigerantes 500ml</h4>
+            <p>Coca-Cola, Fanta, Guaraná, Pepsi, Sprite, Schweppes</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 8,50</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🍟 Porção de Fritas</h4>
+            <p>Fritas crocantes com cheddar e bacon (serve 2 pessoas)</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 16,90</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🧀 Onion Rings</h4>
+            <p>Anéis de cebola empanados e crocantes (porção média)</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 14,50</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="produto-card">
+            <h4>🍦 Sorvete Casquinha</h4>
+            <p>Casquinha de baunilha, chocolate ou misto (2 bolas)</p>
+            <div class="produto-preco">
+              <span class="preco">R$ 7,90</span>
+              <button class="btn-add"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="avaliacao">
+        <p>Avalie nosso atendimento</p>
+        <div class="estrelas">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="avaliacao-info">
+          <strong>4.7</strong> baseado em <strong>12.458</strong> avaliações
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <input type="text" id="mensagemInput" placeholder="Digite sua mensagem ou pedido...">
+      <button id="enviarBtn">
+        <i class="fas fa-paper-plane"></i>
+        Enviar
+      </button>
+    </div>
+
+    <div class="creator">
+      Aplicativo desenvolvido por <strong>DAYVISSON SILVA DE OLIVEIRA</strong> | © 2023 Tion Lanches
+      <div>
+        <a href="#" onclick="mostrarPoliticaPrivacidade()" style="color: var(--accent-yellow); text-decoration: none; font-size: 11px; margin-top: 5px; display: block;">
+          <i class="fas fa-shield-alt"></i> Política de Privacidade
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAINEL ADMINISTRATIVO TION SUPORTE -->
+<div id="adminApp" class="hidden">
+  <div class="admin-container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="admin-header">
+        <h1><i class="fas fa-headset"></i> TION SUPORTE</h1>
+      </div>
+      
+      <div class="user-info">
+        <h3 id="adminNome">Carregando...</h3>
+        <p id="adminNivel">Nível: Carregando...</p>
+      </div>
+      
+      <div class="nav-menu">
+        <div class="nav-item active" data-section="dashboard">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-section="pedidos">
+          <i class="fas fa-clipboard-list"></i>
+          <span>Pedidos em Tempo Real</span>
+          <span class="catalogo-count" id="pedidosNovos">0</span>
+        </div>
+        <div class="nav-item" data-section="chat">
+          <i class="fas fa-comments"></i>
+          <span>Chat com Clientes</span>
+        </div>
+        <div class="nav-item" data-section="produtos">
+          <i class="fas fa-hamburger"></i>
+          <span>Gerenciar Produtos</span>
+        </div>
+        <div class="nav-item" data-section="relatorios">
+          <i class="fas fa-chart-bar"></i>
+          <span>Relatórios</span>
+        </div>
+      </div>
+      
+      <div class="logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i>
+        SAIR DO SISTEMA
+      </div>
+    </div>
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-content">
+      <div class="top-bar">
+        <div class="stats-container">
+          <div class="stat-card">
+            <h4>Pedidos Hoje</h4>
+            <div class="value" id="statPedidosHoje">0</div>
+          </div>
+          <div class="stat-card">
+            <h4>Em Preparo</h4>
+            <div class="value" id="statEmPreparo">0</div>
+          </div>
+          <div class="stat-card">
+            <h4>Clientes Online</h4>
+            <div class="value" id="statClientesOnline">0</div>
+          </div>
+          <div class="stat-card">
+            <h4>Faturamento</h4>
+            <div class="value" id="statFaturamento">R$ 0</div>
+          </div>
+        </div>
+        
+        <div class="time-display">
+          <span id="currentTime">--:--:--</span>
+        </div>
+      </div>
+      
+      <div class="content-area">
+        <!-- DASHBOARD -->
+        <div class="section" id="section-dashboard">
+          <div class="section-header">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard do Sistema</h2>
+            <div class="last-update">
+              Última atualização: <span id="lastUpdate">--:--</span>
+            </div>
+          </div>
+          
+          <div class="dashboard-content">
+            <p>Bem-vindo ao painel administrativo TION SUPORTE. Aqui você pode gerenciar todos os aspectos do sistema de delivery.</p>
+            
+            <div class="quick-actions" style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+              <div class="action-card" style="background: rgba(52, 152, 219, 0.1); padding: 20px; border-radius: 12px; text-align: center; cursor: pointer;" onclick="showSection('pedidos')">
+                <i class="fas fa-clipboard-list" style="font-size: 30px; color: #3498db; margin-bottom: 10px;"></i>
+                <h4>Ver Pedidos</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Gerencie pedidos em tempo real</p>
+              </div>
+              
+              <div class="action-card" style="background: rgba(46, 204, 113, 0.1); padding: 20px; border-radius: 12px; text-align: center; cursor: pointer;" onclick="showSection('chat')">
+                <i class="fas fa-comments" style="font-size: 30px; color: #2ecc71; margin-bottom: 10px;"></i>
+                <h4>Atender Clientes</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Chat em tempo real</p>
+              </div>
+              
+              <div class="action-card" style="background: rgba(155, 89, 182, 0.1); padding: 20px; border-radius: 12px; text-align: center; cursor: pointer;" onclick="showSection('produtos')">
+                <i class="fas fa-hamburger" style="font-size: 30px; color: #9b59b6; margin-bottom: 10px;"></i>
+                <h4>Cardápio</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Gerencie produtos</p>
+              </div>
+              
+              <div class="action-card" style="background: rgba(230, 57, 70, 0.1); padding: 20px; border-radius: 12px; text-align: center; cursor: pointer;" onclick="showSection('relatorios')">
+                <i class="fas fa-chart-bar" style="font-size: 30px; color: var(--primary-red); margin-bottom: 10px;"></i>
+                <h4>Relatórios</h4>
+                <p style="font-size: 12px; color: var(--text-gray);">Visualize análises</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- PEDIDOS EM TEMPO REAL -->
+        <div class="section hidden" id="section-pedidos">
+          <div class="section-header">
+            <h2><i class="fas fa-clipboard-list"></i> Pedidos em Tempo Real</h2>
+            <button class="action-btn" style="background: var(--gradient-red); color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;" onclick="atualizarPedidos()">
+              <i class="fas fa-sync-alt"></i> Atualizar
+            </button>
+          </div>
+          
+          <div class="pedidos-grid" id="pedidosContainer">
+            <!-- Pedidos serão carregados dinamicamente -->
+          </div>
+        </div>
+        
+        <!-- CHAT COM CLIENTES -->
+        <div class="section hidden" id="section-chat">
+          <div class="section-header">
+            <h2><i class="fas fa-comments"></i> Chat com Clientes</h2>
+            <select id="selectCliente" style="background: rgba(255,255,255,0.1); color: var(--text-light); border: none; padding: 10px; border-radius: 8px;">
+              <option value="">Selecione um cliente...</option>
+              <option value="João Silva">João Silva</option>
+              <option value="Maria Santos">Maria Santos</option>
+            </select>
+          </div>
+          
+          <div class="chat-container">
+            <div class="chat-header">
+              <h4 id="chatClienteNome">Selecione um cliente para iniciar o chat</h4>
+              <p id="chatClienteStatus" style="font-size: 12px; color: var(--text-gray);">Status: Offline</p>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+              <!-- Mensagens serão carregadas aqui -->
+            </div>
+            
+            <div class="chat-input">
+              <input type="text" id="chatInput" placeholder="Digite sua mensagem..." disabled>
+              <button id="chatSendBtn" disabled>
+                <i class="fas fa-paper-plane"></i> Enviar
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- GERENCIAMENTO DE PRODUTOS -->
+        <div class="section hidden" id="section-produtos">
+          <div class="section-header">
+            <h2><i class="fas fa-hamburger"></i> Gerenciamento de Produtos</h2>
+            <button class="action-btn" style="background: var(--gradient-red); color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;" onclick="showModal('modal-produto')">
+              <i class="fas fa-plus"></i> Novo Produto
+            </button>
+          </div>
+          
+          <table class="produtos-table">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="produtosTable">
+              <!-- Produtos serão carregados dinamicamente -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- RELATÓRIOS -->
+        <div class="section hidden" id="section-relatorios">
+          <div class="section-header">
+            <h2><i class="fas fa-chart-bar"></i> Relatórios e Análises</h2>
+          </div>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            <div style="background: rgba(52, 152, 219, 0.1); padding: 20px; border-radius: 12px;">
+              <h4 style="color: #3498db; margin-bottom: 15px;">Vendas do Dia</h4>
+              <div style="font-size: 32px; font-weight: bold; color: var(--accent-yellow);">R$ 1.245,80</div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-top: 10px;">+12% em relação a ontem</p>
+            </div>
+            
+            <div style="background: rgba(46, 204, 113, 0.1); padding: 20px; border-radius: 12px;">
+              <h4 style="color: #2ecc71; margin-bottom: 15px;">Pedidos Concluídos</h4>
+              <div style="font-size: 32px; font-weight: bold; color: var(--accent-yellow);">48</div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-top: 10px;">Média: 4.8 estrelas</p>
+            </div>
+            
+            <div style="background: rgba(155, 89, 182, 0.1); padding: 20px; border-radius: 12px;">
+              <h4 style="color: #9b59b6; margin-bottom: 15px;">Clientes Novos</h4>
+              <div style="font-size: 32px; font-weight: bold; color: var(--accent-yellow);">12</div>
+              <p style="font-size: 12px; color: var(--text-gray); margin-top: 10px;">Este mês</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NOVO PRODUTO -->
+<div class="modal" id="modal-produto">
+  <div class="modal-content">
+    <h2 style="margin-bottom: 20px; color: var(--accent-yellow);"><i class="fas fa-hamburger"></i> Novo Produto</h2>
+    
+    <form id="formProduto" style="display: flex; flex-direction: column; gap: 15px;">
+      <input type="text" id="produtoNome" placeholder="Nome do produto" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-light);">
+      
+      <textarea id="produtoDescricao" placeholder="Descrição" rows="3" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-light);"></textarea>
+      
+      <input type="number" id="produtoPreco" placeholder="Preço" step="0.01" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-light);">
+      
+      <select id="produtoStatus" style="padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-light);">
+        <option value="disponivel">Disponível</option>
+        <option value="indisponivel">Indisponível</option>
+      </select>
+      
+      <div style="display: flex; gap: 10px; margin-top: 20px;">
+        <button type="submit" style="flex: 1; padding: 15px; background: var(--gradient-red); color: white; border: none; border-radius: 8px; cursor: pointer;">
+          Salvar Produto
+        </button>
+        <button type="button" onclick="closeModal('modal-produto')" style="padding: 15px 25px; background: rgba(255,255,255,0.1); color: var(--text-light); border: none; border-radius: 8px; cursor: pointer;">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ============================================
+// BANCO DE DADOS SIMULADO
+// ============================================
+let usuarios = {
+  clientes: [],
+  suporte: [
+    { id: 1, usuario: "admin", senha: "admin123", nome: "Administrador Master", nivel: "admin" },
+    { id: 2, usuario: "suporte", senha: "suporte123", nome: "Operador de Suporte", nivel: "operador" }
+  ]
+};
+
+// Carregar usuários do localStorage se existirem
+try {
+  const usuariosSalvos = localStorage.getItem('tionUsuarios');
+  if (usuariosSalvos) {
+    usuarios = JSON.parse(usuariosSalvos);
+  }
+} catch (e) {
+  console.log("Erro ao carregar usuários, usando dados padrão");
+}
+
+// Usuários de teste para facilitar
+if (usuarios.clientes.length === 0) {
+  usuarios.clientes = [
+    { 
+      id: 1, 
+      telefone: "11999999999", 
+      cpf: "12345678900", 
+      email: "cliente@email.com", 
+      whatsapp: "11999999999", 
+      senha: "123456", 
+      nome: "João Silva",
+      endereco: "Rua das Flores, 123, Centro, São Paulo - SP"
+    },
+    { 
+      id: 2, 
+      telefone: "11988888888", 
+      cpf: "98765432100", 
+      email: "maria@email.com", 
+      whatsapp: "11988888888", 
+      senha: "123456", 
+      nome: "Maria Santos",
+      endereco: "Av. Paulista, 1000, Bela Vista, São Paulo - SP"
+    }
+  ];
+  salvarUsuariosNoLocalStorage();
+}
+
+// Função para salvar usuários
+function salvarUsuariosNoLocalStorage() {
+  try {
+    localStorage.setItem('tionUsuarios', JSON.stringify(usuarios));
+  } catch (e) {
+    console.error("Erro ao salvar usuários:", e);
+  }
+}
+
+const produtosIniciais = [
+  { id: 1, nome: "🍔 X-Burguer Supremo", descricao: "Pão brioche, carne 180g, queijo cheddar, molho especial", preco: 18.90, status: "disponivel" },
+  { id: 2, nome: "🥗 X-Salada Premium", descricao: "Carne, queijo, alface, tomate, cebola roxa, molho ranch", preco: 22.50, status: "disponivel" },
+  { id: 3, nome: "🥓 X-Tudo Completo", descricao: "Carne dupla, bacon, ovo, presunto, queijo, salada completa", preco: 28.90, status: "disponivel" },
+  { id: 4, nome: "🍗 Frango Crocante", descricao: "Filé de frango empanado, alface, tomate, maionese de ervas", preco: 21.00, status: "disponivel" }
+];
+
+// ============================================
+// SISTEMA DE AUTENTICAÇÃO
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+  // Verificar se já está logado
+  verificarLoginAutomatico();
+  
+  // Configurar telas de autenticação
+  setupAuthScreens();
+});
+
+function verificarLoginAutomatico() {
+  try {
+    if (localStorage.getItem('tionCliente')) {
+      mostrarAppCliente();
+    } else if (localStorage.getItem('tionSuporte')) {
+      mostrarAppAdmin();
+    }
+    // Se não estiver logado, a tela de autenticação já está visível
+  } catch (e) {
+    console.error("Erro ao verificar login:", e);
+    mostrarErro("Erro ao verificar sessão. Por favor, faça login novamente.");
+  }
+}
+
+function setupAuthScreens() {
+  // Elementos da interface
+  const tabLogin = document.getElementById('tab-login');
+  const tabCadastro = document.getElementById('tab-cadastro');
+  const loginForm = document.getElementById('loginForm');
+  const cadastroForm = document.getElementById('cadastroForm');
+  
+  const optionClienteLogin = document.getElementById('option-cliente-login');
+  const optionSuporteLogin = document.getElementById('option-suporte-login');
+  const loginTypeGroup = document.getElementById('loginTypeGroup');
+  const loginType = document.getElementById('loginType');
+  const loginIdentifierLabel = document.getElementById('loginIdentifierLabel');
+  const loginIdentifier = document.getElementById('loginIdentifier');
+  
+  // Alternar entre login e cadastro
+  tabLogin.addEventListener('click', function() {
+    tabLogin.classList.add('active');
+    tabCadastro.classList.remove('active');
+    loginForm.classList.remove('hidden');
+    cadastroForm.classList.add('hidden');
+    resetMensagens();
+  });
+  
+  tabCadastro.addEventListener('click', function() {
+    tabCadastro.classList.add('active');
+    tabLogin.classList.remove('active');
+    cadastroForm.classList.remove('hidden');
+    loginForm.classList.add('hidden');
+    resetMensagens();
+  });
+  
+  // Alternar entre cliente e suporte no login
+  let appSelecionado = 'cliente';
+  
+  optionClienteLogin.addEventListener('click', function() {
+    optionClienteLogin.classList.add('active');
+    optionSuporteLogin.classList.remove('active');
+    appSelecionado = 'cliente';
+    updateLoginFields();
+  });
+  
+  optionSuporteLogin.addEventListener('click', function() {
+    optionSuporteLogin.classList.add('active');
+    optionClienteLogin.classList.remove('active');
+    appSelecionado = 'suporte';
+    updateLoginFields();
+  });
+  
+  loginType.addEventListener('change', updateLoginFields);
+  
+  function updateLoginFields() {
+    if (appSelecionado === 'suporte') {
+      loginTypeGroup.style.display = 'none';
+      loginIdentifierLabel.textContent = 'Usuário';
+      loginIdentifier.placeholder = 'Digite seu usuário';
+    } else {
+      loginTypeGroup.style.display = 'block';
+      
+      const tipo = loginType.value;
+      switch(tipo) {
+        case 'telefone':
+          loginIdentifierLabel.textContent = 'Número de Telefone';
+          loginIdentifier.placeholder = 'Digite seu telefone com DDD';
+          break;
+        case 'cpf':
+          loginIdentifierLabel.textContent = 'CPF';
+          loginIdentifier.placeholder = 'Digite seu CPF (apenas números)';
+          break;
+        case 'email':
+          loginIdentifierLabel.textContent = 'E-mail';
+          loginIdentifier.placeholder = 'Digite seu e-mail';
+          break;
+        case 'whatsapp':
+          loginIdentifierLabel.textContent = 'WhatsApp';
+          loginIdentifier.placeholder = 'Digite seu WhatsApp com DDD';
+          break;
+      }
+    }
+  }
+  
+  // ===== FORMULÁRIO DE LOGIN =====
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const identifier = loginIdentifier.value.trim();
+    const password = document.getElementById('loginPassword').value;
+    
+    // Validação básica
+    if (!identifier || !password) {
+      mostrarErroLogin("Por favor, preencha todos os campos.");
+      return;
+    }
+    
+    // Simulação de autenticação
+    let autenticado = false;
+    let usuario = null;
+    
+    if (appSelecionado === 'cliente') {
+      const tipo = loginType.value;
+      
+      // Buscar cliente
+      usuario = usuarios.clientes.find(cliente => {
+        if (tipo === 'telefone' && formatarTelefone(cliente.telefone) === formatarTelefone(identifier)) 
+          return cliente.senha === password;
+        if (tipo === 'cpf' && formatarCPF(cliente.cpf) === formatarCPF(identifier)) 
+          return cliente.senha === password;
+        if (tipo === 'email' && cliente.email === identifier) 
+          return cliente.senha === password;
+        if (tipo === 'whatsapp' && formatarTelefone(cliente.whatsapp) === formatarTelefone(identifier)) 
+          return cliente.senha === password;
+        return false;
+      });
+      
+      if (usuario) {
+        autenticado = true;
+        // Salvar no localStorage
+        localStorage.setItem('tionCliente', JSON.stringify({
+          id: usuario.id,
+          nome: usuario.nome,
+          tipoLogin: tipo,
+          identifier: identifier,
+          telefone: usuario.telefone,
+          email: usuario.email,
+          endereco: usuario.endereco
+        }));
+      }
+    } else {
+      // Autenticação suporte
+      usuario = usuarios.suporte.find(suporte => 
+        suporte.usuario === identifier && suporte.senha === password
+      );
+      
+      if (usuario) {
+        autenticado = true;
+        // Salvar no localStorage
+        localStorage.setItem('tionSuporte', JSON.stringify({
+          id: usuario.id,
+          nome: usuario.nome,
+          nivel: usuario.nivel
+        }));
+      }
+    }
+    
+    if (autenticado) {
+      // Login bem-sucedido
+      mostrarSucessoLogin("Login realizado com sucesso! Redirecionando...");
+      
+      // Feedback visual
+      const loginBtn = loginForm.querySelector('.btn-primary');
+      loginBtn.innerHTML = '<i class="fas fa-check"></i> LOGIN BEM-SUCEDIDO';
+      loginBtn.style.background = 'var(--success-green)';
+      
+      // Redirecionar após 1 segundo
+      setTimeout(() => {
+        if (appSelecionado === 'cliente') {
+          mostrarAppCliente();
+        } else {
+          mostrarAppAdmin();
+        }
+      }, 1000);
+    } else {
+      mostrarErroLogin("Credenciais inválidas. Tente novamente.");
+    }
+  });
+  
+  // ===== FORMULÁRIO DE CADASTRO =====
+  cadastroForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Coletar dados do formulário
+    const nome = document.getElementById('cadastroNome').value.trim();
+    const telefone = document.getElementById('cadastroTelefone').value.trim();
+    const cpf = document.getElementById('cadastroCPF').value.trim();
+    const email = document.getElementById('cadastroEmail').value.trim();
+    const whatsapp = document.getElementById('cadastroWhatsApp').value.trim();
+    const senha = document.getElementById('cadastroSenha').value;
+    const confirmarSenha = document.getElementById('cadastroConfirmarSenha').value;
+    const endereco = document.getElementById('cadastroEndereco').value.trim();
+    
+    // Validações
+    if (!nome || !telefone || !cpf || !email || !whatsapp || !senha || !confirmarSenha || !endereco) {
+      mostrarErroCadastro("Por favor, preencha todos os campos.");
+      return;
+    }
+    
+    if (senha !== confirmarSenha) {
+      mostrarErroCadastro("As senhas não coincidem.");
+      return;
+    }
+    
+    if (senha.length < 6) {
+      mostrarErroCadastro("A senha deve ter pelo menos 6 caracteres.");
+      return;
+    }
+    
+    // Verificar se usuário já existe
+    const usuarioExistente = usuarios.clientes.find(cliente => 
+      cliente.email === email || 
+      formatarCPF(cliente.cpf) === formatarCPF(cpf) ||
+      formatarTelefone(cliente.telefone) === formatarTelefone(telefone)
+    );
+    
+    if (usuarioExistente) {
+      mostrarErroCadastro("Já existe um usuário com este e-mail, CPF ou telefone.");
+      return;
+    }
+    
+    // Criar novo usuário
+    const novoUsuario = {
+      id: usuarios.clientes.length + 1,
+      nome: nome,
+      telefone: formatarTelefone(telefone),
+      cpf: formatarCPF(cpf),
+      email: email,
+      whatsapp: formatarTelefone(whatsapp),
+      senha: senha,
+      endereco: endereco,
+      dataCadastro: new Date().toISOString()
+    };
+    
+    // Adicionar ao banco de dados
+    usuarios.clientes.push(novoUsuario);
+    salvarUsuariosNoLocalStorage();
+    
+    // Mostrar mensagem de sucesso
+    mostrarSucessoCadastro("Cadastro realizado com sucesso! Você será redirecionado para o login.");
+    
+    // Limpar formulário
+    cadastroForm.reset();
+    
+    // Redirecionar para login após 2 segundos
+    setTimeout(() => {
+      tabLogin.click();
+    }, 2000);
+  });
+  
+  // Inicializar
+  updateLoginFields();
+}
+
+// Funções auxiliares para formatação
+function formatarTelefone(telefone) {
+  // Remove tudo que não é número
+  return telefone.replace(/\D/g, '');
+}
+
+function formatarCPF(cpf) {
+  // Remove tudo que não é número
+  return cpf.replace(/\D/g, '');
+}
+
+// Funções de mensagens
+function mostrarErroLogin(mensagem) {
+  const errorElement = document.getElementById('loginErrorMessage');
+  errorElement.textContent = mensagem;
+  errorElement.style.display = 'block';
+  
+  // Efeito de tremor
+  const loginForm = document.getElementById('loginForm');
+  loginForm.style.animation = 'none';
+  setTimeout(() => {
+    loginForm.style.animation = 'shake 0.5s';
+  }, 10);
+}
+
+function mostrarSucessoLogin(mensagem) {
+  const errorElement = document.getElementById('loginErrorMessage');
+  errorElement.textContent = mensagem;
+  errorElement.style.color = 'var(--success-green)';
+  errorElement.style.background = 'rgba(46, 204, 113, 0.1)';
+  errorElement.style.display = 'block';
+}
+
+function mostrarErroCadastro(mensagem) {
+  const errorElement = document.getElementById('cadastroErrorMessage');
+  const successElement = document.getElementById('cadastroSuccessMessage');
+  
+  errorElement.textContent = mensagem;
+  errorElement.style.display = 'block';
+  successElement.style.display = 'none';
+  
+  // Efeito de tremor
+  const cadastroForm = document.getElementById('cadastroForm');
+  cadastroForm.style.animation = 'none';
+  setTimeout(() => {
+    cadastroForm.style.animation = 'shake 0.5s';
+  }, 10);
+}
+
+function mostrarSucessoCadastro(mensagem) {
+  const errorElement = document.getElementById('cadastroErrorMessage');
+  const successElement = document.getElementById('cadastroSuccessMessage');
+  
+  successElement.textContent = mensagem;
+  successElement.style.display = 'block';
+  errorElement.style.display = 'none';
+}
+
+function mostrarErro(mensagem) {
+  alert(mensagem);
+}
+
+function resetMensagens() {
+  document.getElementById('loginErrorMessage').style.display = 'none';
+  document.getElementById('cadastroErrorMessage').style.display = 'none';
+  document.getElementById('cadastroSuccessMessage').style.display = 'none';
+}
+
+// ============================================
+// NAVEGAÇÃO ENTRE APPS
+// ============================================
+function mostrarAppCliente() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('clienteApp').classList.remove('hidden');
+  document.getElementById('adminApp').classList.add('hidden');
+  
+  // Inicializar app do cliente
+  inicializarAppCliente();
+}
+
+function mostrarAppAdmin() {
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('adminApp').classList.remove('hidden');
+  document.getElementById('clienteApp').classList.add('hidden');
+  
+  // Inicializar app administrativo
+  inicializarAppAdmin();
+}
+
+function voltarParaLogin() {
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('clienteApp').classList.add('hidden');
+  document.getElementById('adminApp').classList.add('hidden');
+  
+  // Limpar dados de sessão
+  localStorage.removeItem('tionCliente');
+  localStorage.removeItem('tionSuporte');
+  
+  // Resetar formulários
+  resetMensagens();
+}
+
+// ============================================
+// APP DO CLIENTE - TION LANCHES
+// ============================================
+function inicializarAppCliente() {
+  try {
+    // Carregar dados do cliente
+    const cliente = JSON.parse(localStorage.getItem('tionCliente'));
+    if (!cliente) {
+      mostrarErro("Sessão expirada. Por favor, faça login novamente.");
+      voltarParaLogin();
+      return;
+    }
+    
+    // Atualizar mensagem de boas-vindas
+    const loadingDiv = document.getElementById('loadingMessage');
+    if (loadingDiv) {
+      loadingDiv.innerHTML = `
+        <i class="fas fa-user-check"></i>
+        Bem-vindo, ${cliente.nome}! Carregando ofertas especiais...
+      `;
+    }
+    
+    // Adicionar produtos ao carrinho
+    const addButtons = document.querySelectorAll('.btn-add');
+    const inputField = document.getElementById('mensagemInput');
+    const sendButton = document.getElementById('enviarBtn');
+    
+    addButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const produtoCard = this.closest('.produto-card');
+        const produtoNome = produtoCard.querySelector('h4').textContent;
+        const produtoPreco = produtoCard.querySelector('.preco').textContent;
+        
+        // Adicionar ao campo de mensagem
+        const mensagemAtual = inputField.value;
+        inputField.value = mensagemAtual ? `${mensagemAtual}, ${produtoNome}` : `Quero: ${produtoNome}`;
+        
+        // Feedback visual
+        this.style.background = '#2ecc71';
+        this.innerHTML = '<i class="fas fa-check"></i>';
+        
+        setTimeout(() => {
+          this.style.background = '';
+          this.innerHTML = '<i class="fas fa-plus"></i>';
+        }, 800);
+        
+        // Scroll para o campo de input
+        inputField.focus();
+      });
+    });
+    
+    // Enviar mensagem/pedido
+    sendButton.addEventListener('click', function() {
+      if (inputField.value.trim() !== '') {
+        // Verificar login
+        const cliente = JSON.parse(localStorage.getItem('tionCliente'));
+        if (!cliente) {
+          mostrarErro("Sessão expirada. Por favor, faça login novamente.");
+          voltarParaLogin();
+          return;
+        }
+        
+        // Criar pedido
+        const pedido = {
+          cliente: cliente.nome,
+          identificador: cliente.identifier,
+          tipoLogin: cliente.tipoLogin,
+          itens: inputField.value,
+          total: calcularTotalPedido(),
+          codigoPrivacidade: gerarCodigoPrivacidade(),
+          status: 'novo',
+          data: new Date().toISOString(),
+          id: 'TION' + Date.now().toString().substr(-6)
+        };
+        
+        // Enviar para suporte (simulação)
+        enviarPedidoParaSuporte(pedido);
+        
+        // Adicionar mensagem no chat
+        const chat = document.querySelector('.chat');
+        const novaMsg = document.createElement('div');
+        novaMsg.className = 'msg cliente';
+        novaMsg.innerHTML = `<strong>Você:</strong> ${inputField.value}`;
+        chat.appendChild(novaMsg);
+        
+        // Limpar campo
+        inputField.value = '';
+        
+        // Scroll para a nova mensagem
+        novaMsg.scrollIntoView({ behavior: 'smooth' });
+        
+        // Simular resposta após 1 segundo
+        setTimeout(() => {
+          const respostaVendedor = document.createElement('div');
+          respostaVendedor.className = 'msg vendedor';
+          respostaVendedor.innerHTML = `<strong>👨‍🍳 Tion Lanches:</strong> Pedido recebido! Código: ${pedido.codigoPrivacidade}. Está sendo preparado! 🍔`;
+          chat.appendChild(respostaVendedor);
+          respostaVendedor.scrollIntoView({ behavior: 'smooth' });
+        }, 1000);
+      }
+    });
+    
+    // Permitir enviar com Enter
+    inputField.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendButton.click();
+      }
+    });
+    
+    // Criar botões flutuantes
+    criarBotoesFlutuantes();
+    
+    // Adicionar botão de logout no header
+    const header = document.querySelector('.header');
+    if (header) {
+      const logoutBtn = document.createElement('button');
+      logoutBtn.className = 'header-chat-btn';
+      logoutBtn.style.left = '15px';
+      logoutBtn.style.right = 'auto';
+      logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i>';
+      logoutBtn.title = 'Sair';
+      logoutBtn.onclick = voltarParaLogin;
+      header.appendChild(logoutBtn);
+    }
+    
+  } catch (error) {
+    console.error("Erro ao inicializar app do cliente:", error);
+    mostrarErro("Erro ao carregar o aplicativo. Por favor, recarregue a página.");
+  }
+}
+
+// ============================================
+// FUNÇÕES DO APP DO CLIENTE
+// ============================================
+function calcularTotalPedido() {
+  // Calcular total baseado nos itens adicionados
+  return "A calcular...";
+}
+
+function gerarCodigoPrivacidade() {
+  let codigo = localStorage.getItem('tionCodigoPrivacidade');
+  
+  if (!codigo) {
+    // Gerar código único
+    codigo = 'TION-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    localStorage.setItem('tionCodigoPrivacidade', codigo);
+  }
+  
+  return codigo;
+}
+
+function enviarPedidoParaSuporte(pedido) {
+  // Simulação de envio para o suporte
+  console.log('Pedido enviado para suporte:', pedido);
+  
+  // Salvar pedido localmente
+  let pedidos = JSON.parse(localStorage.getItem('tionPedidos') || '[]');
+  pedidos.push(pedido);
+  localStorage.setItem('tionPedidos', JSON.stringify(pedidos));
+  
+  // Em um sistema real, aqui faríamos uma requisição para um servidor
+  // que notificaria o painel administrativo em tempo real
+  
+  return pedido;
+}
+
+function criarBotoesFlutuantes() {
+  // Remover botões existentes
+  const botaoChatExistente = document.querySelector('.botao-chat-flutuante');
+  const botaoAvaliacaoExistente = document.querySelector('.botao-avaliacao-flutuante');
+  
+  if (botaoChatExistente) botaoChatExistente.remove();
+  if (botaoAvaliacaoExistente) botaoAvaliacaoExistente.remove();
+  
+  // Botão de chat
+  const botaoChatHTML = `
+    <div class="botao-chat-flutuante" onclick="iniciarChatSuporte()">
+      <i class="fas fa-headset" style="font-size: 24px; color: white;"></i>
+    </div>
+  `;
+  
+  // Botão de avaliação
+  const botaoAvaliacaoHTML = `
+    <div class="botao-avaliacao-flutuante" onclick="mostrarAvaliacao()">
+      <i class="fas fa-star" style="font-size: 20px;"></i>
+    </div>
+  `;
+  
+  // Adicionar novos botões
+  document.body.insertAdjacentHTML('beforeend', botaoChatHTML);
+  document.body.insertAdjacentHTML('beforeend', botaoAvaliacaoHTML);
+}
+
+function iniciarChatSuporte() {
+  // Verificar se está logado
+  const cliente = JSON.parse(localStorage.getItem('tionCliente'));
+  if (!cliente) {
+    mostrarErro("Por favor, faça login para usar o chat.");
+    return;
+  }
+  
+  // Criar interface de chat
+  const chatHTML = `
+    <div class="chat-suporte-modal">
+      <div class="chat-header" style="background: var(--gradient-red); padding: 15px; border-radius: 15px 15px 0 0; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="fas fa-headset"></i>
+          <strong>Suporte TION</strong>
+        </div>
+        <button onclick="fecharChatSuporte()" style="background: none; border: none; color: white; cursor: pointer;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="chat-messages" id="chatSuporteMessages" style="height: 300px; overflow-y: auto; padding: 15px; background: rgba(0,0,0,0.2);">
+        <div class="message-suporte" style="margin-bottom: 10px;">
+          <div style="background: rgba(230, 57, 70, 0.2); padding: 10px 15px; border-radius: 15px; border-bottom-left-radius: 5px; max-width: 80%;">
+            <strong>Suporte:</strong> Olá ${cliente.nome}! Como posso ajudar?
+          </div>
+        </div>
+      </div>
+      <div class="chat-input" style="padding: 15px; display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <input type="text" id="chatSuporteInput" placeholder="Digite sua mensagem..." style="flex: 1; padding: 10px 15px; border-radius: 20px; border: none; background: rgba(255,255,255,0.08); color: var(--text-light);">
+        <button id="chatSuporteSendBtn" style="background: var(--primary-red); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  `;
+  
+  // Remover chat anterior se existir
+  const chatAnterior = document.querySelector('.chat-suporte-modal');
+  if (chatAnterior) chatAnterior.remove();
+  
+  // Adicionar novo chat
+  document.body.insertAdjacentHTML('beforeend', chatHTML);
+  
+  // Configurar eventos do chat
+  const chatInput = document.getElementById('chatSuporteInput');
+  const chatSendBtn = document.getElementById('chatSuporteSendBtn');
+  const chatMessages = document.getElementById('chatSuporteMessages');
+  
+  chatSendBtn.addEventListener('click', function() {
+    const message = chatInput.value.trim();
+    if (message) {
+      // Adicionar mensagem do cliente
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-message';
+      messageDiv.innerHTML = `
+        <div class="message-cliente" style="margin-left: auto;">
+          <strong>Você:</strong> ${message}
+        </div>
+      `;
+      chatMessages.appendChild(messageDiv);
+      chatInput.value = '';
+      
+      // Simular resposta do suporte após 2 segundos
+      setTimeout(() => {
+        const respostaDiv = document.createElement('div');
+        respostaDiv.className = 'chat-message';
+        respostaDiv.innerHTML = `
+          <div class="message-suporte">
+            <strong>Suporte:</strong> Recebemos sua mensagem! Em breve responderemos.
+          </div>
+        `;
+        chatMessages.appendChild(respostaDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 2000);
+      
+      // Scroll para a última mensagem
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  });
+  
+  chatInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      chatSendBtn.click();
+    }
+  });
+  
+  // Focar no input
+  chatInput.focus();
+}
+
+function fecharChatSuporte() {
+  const chat = document.querySelector('.chat-suporte-modal');
+  if (chat) chat.remove();
+}
+
+function mostrarAvaliacao() {
+  const avaliacaoHTML = `
+    <div class="avaliacao-modal">
+      <div style="background: var(--card-bg); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; border: 1px solid rgba(255,209,102,0.2);">
+        <h3 style="color: var(--accent-yellow); margin-bottom: 20px; text-align: center;">
+          <i class="fas fa-star"></i> Avalie sua experiência
+        </h3>
+        
+        <div class="estrelas-avaliacao" style="text-align: center; margin-bottom: 25px; font-size: 32px; color: var(--text-gray);">
+          <i class="far fa-star" data-rating="1"></i>
+          <i class="far fa-star" data-rating="2"></i>
+          <i class="far fa-star" data-rating="3"></i>
+          <i class="far fa-star" data-rating="4"></i>
+          <i class="far fa-star" data-rating="5"></i>
+        </div>
+        
+        <textarea id="avaliacaoComentario" placeholder="Deixe um comentário (opcional)..." rows="3" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--text-light); margin-bottom: 20px;"></textarea>
+        
+        <div style="display: flex; gap: 10px;">
+          <button onclick="enviarAvaliacao()" style="flex: 1; padding: 15px; background: var(--gradient-yellow); color: #000; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+            Enviar Avaliação
+          </button>
+          <button onclick="fecharAvaliacao()" style="padding: 15px 25px; background: rgba(255,255,255,0.1); color: var(--text-light); border: none; border-radius: 10px; cursor: pointer;">
+            Depois
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  // Remover avaliação anterior se existir
+  const avaliacaoAnterior = document.querySelector('.avaliacao-modal');
+  if (avaliacaoAnterior) avaliacaoAnterior.remove();
+  
+  document.body.insertAdjacentHTML('beforeend', avaliacaoHTML);
+  
+  // Adicionar eventos às estrelas
+  document.querySelectorAll('.estrelas-avaliacao i').forEach(estrela => {
+    estrela.addEventListener('mouseover', function() {
+      const rating = this.getAttribute('data-rating');
+      destacarEstrelas(rating);
+    });
+    
+    estrela.addEventListener('click', function() {
+      const rating = this.getAttribute('data-rating');
+      localStorage.setItem('avaliacaoRating', rating);
+      destacarEstrelas(rating);
+    });
+  });
+}
+
+function destacarEstrelas(rating) {
+  document.querySelectorAll('.estrelas-avaliacao i').forEach((estrela, index) => {
+    if (index < rating) {
+      estrela.style.color = 'var(--accent-yellow)';
+      estrela.classList.remove('far');
+      estrela.classList.add('fas');
+    } else {
+      estrela.style.color = 'var(--text-gray)';
+      estrela.classList.remove('fas');
+      estrela.classList.add('far');
+    }
+  });
+}
+
+function enviarAvaliacao() {
+  const rating = localStorage.getItem('avaliacaoRating') || 5;
+  const comentario = document.getElementById('avaliacaoComentario')?.value || '';
+  
+  // Salvar avaliação
+  const avaliacoes = JSON.parse(localStorage.getItem('tionAvaliacoes') || '[]');
+  avaliacoes.push({
+    rating: rating,
+    comentario: comentario,
+    data: new Date().toISOString(),
+    codigoPrivacidade: gerarCodigoPrivacidade()
+  });
+  
+  localStorage.setItem('tionAvaliacoes', JSON.stringify(avaliacoes));
+  
+  // Feedback
+  alert(`Obrigado pela sua avaliação de ${rating} estrelas!`);
+  fecharAvaliacao();
+}
+
+function fecharAvaliacao() {
+  const modal = document.querySelector('.avaliacao-modal');
+  if (modal) modal.remove();
+  localStorage.removeItem('avaliacaoRating');
+}
+
+function mostrarPoliticaPrivacidade() {
+  const codigo = gerarCodigoPrivacidade();
+  
+  alert(`SEU CÓDIGO DE PRIVACIDADE: ${codigo}
+
+Este código garante sua privacidade em todas as compras.
+Com ele, seus dados pessoais são protegidos e anonimizados.
+
+PRINCÍPIOS DE SEGURANÇA:
+1. Seus dados são criptografados
+2. Não compartilhamos informações pessoais
+3. Pagamentos processados com segurança máxima
+4. Você pode solicitar exclusão de dados a qualquer momento
+
+CONFORMIDADE COM A LGPD:
+• Todos os dados tratados conforme a Lei Geral de Proteção de Dados
+• Temos um encarregado de proteção de dados
+• Transparência total no tratamento de informações
+
+PARA CRIAR UMA CONTA SEGURA:
+• Use uma senha forte com letras, números e símbolos
+• Mantenha seu código de privacidade em local seguro
+• Nunca compartilhe suas credenciais de acesso
+
+Para mais informações: privacidade@tionlanches.com.br`);
+}
+
+// ============================================
+// APP ADMINISTRATIVO - TION SUPORTE
+// ============================================
+function inicializarAppAdmin() {
+  try {
+    // Carregar dados do administrador
+    const suporteData = JSON.parse(localStorage.getItem('tionSuporte'));
+    if (!suporteData) {
+      mostrarErro("Sessão expirada. Por favor, faça login novamente.");
+      voltarParaLogin();
+      return;
+    }
+    
+    document.getElementById('adminNome').textContent = suporteData.nome;
+    document.getElementById('adminNivel').textContent = `Nível: ${suporteData.nivel}`;
+    
+    // Navegação
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('.section');
+    
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        // Remover classe active de todos
+        navItems.forEach(i => i.classList.remove('active'));
+        // Adicionar ao item clicado
+        this.classList.add('active');
+        
+        // Mostrar seção correspondente
+        const sectionId = this.getAttribute('data-section');
+        sections.forEach(section => {
+          section.classList.add('hidden');
+        });
+        
+        document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+      });
+    });
+    
+    // Atualizar relógio
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('pt-BR');
+      document.getElementById('currentTime').textContent = timeStr;
+      document.getElementById('lastUpdate').textContent = timeStr;
+    }
+    
+    setInterval(updateClock, 1000);
+    updateClock();
+    
+    // Atualizar estatísticas
+    function updateStats() {
+      document.getElementById('statPedidosHoje').textContent = Math.floor(Math.random() * 20) + 5;
+      document.getElementById('statEmPreparo').textContent = Math.floor(Math.random() * 8) + 1;
+      document.getElementById('statClientesOnline').textContent = Math.floor(Math.random() * 15) + 3;
+      document.getElementById('statFaturamento').textContent = `R$ ${(Math.random() * 500 + 100).toFixed(2)}`;
+      document.getElementById('pedidosNovos').textContent = Math.floor(Math.random() * 5) + 1;
+    }
+    
+    updateStats();
+    setInterval(updateStats, 10000);
+    
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      voltarParaLogin();
+    });
+    
+    // Configurar chat
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const selectCliente = document.getElementById('selectCliente');
+    
+    // Carregar clientes no select
+    usuarios.clientes.forEach(cliente => {
+      const option = document.createElement('option');
+      option.value = cliente.nome;
+      option.textContent = cliente.nome;
+      selectCliente.appendChild(option);
+    });
+    
+    chatSendBtn.addEventListener('click', function() {
+      const message = chatInput.value.trim();
+      if (message) {
+        // Adicionar mensagem do suporte
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chat-message';
+        messageDiv.innerHTML = `
+          <div class="message-suporte">
+            <strong>Suporte TION:</strong> ${message}
+          </div>
+        `;
+        chatMessages.appendChild(messageDiv);
+        chatInput.value = '';
+        
+        // Scroll para a última mensagem
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    });
+    
+    chatInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        chatSendBtn.click();
+      }
+    });
+    
+    // Ativar chat quando selecionar cliente
+    selectCliente.addEventListener('change', function() {
+      const cliente = this.value;
+      if (cliente) {
+        document.getElementById('chatClienteNome').textContent = `Chat com ${cliente}`;
+        document.getElementById('chatClienteStatus').textContent = 'Status: Online';
+        document.getElementById('chatClienteStatus').style.color = '#2ecc71';
+        chatInput.disabled = false;
+        chatSendBtn.disabled = false;
+        chatInput.focus();
+      }
+    });
+    
+    // Carregar produtos
+    carregarProdutos();
+    
+    // Configurar formulário de produto
+    document.getElementById('formProduto').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const nome = document.getElementById('produtoNome').value;
+      const descricao = document.getElementById('produtoDescricao').value;
+      const preco = parseFloat(document.getElementById('produtoPreco').value);
+      const status = document.getElementById('produtoStatus').value;
+      
+      if (nome && !isNaN(preco)) {
+        // Adicionar produto
+        const produtos = JSON.parse(localStorage.getItem('tionProdutos') || '[]');
+        const novoProduto = {
+          id: produtos.length > 0 ? Math.max(...produtos.map(p => p.id)) + 1 : 1,
+          nome: nome,
+          descricao: descricao,
+          preco: preco,
+          status: status
+        };
+        
+        produtos.push(novoProduto);
+        localStorage.setItem('tionProdutos', JSON.stringify(produtos));
+        
+        // Fechar modal e recarregar
+        closeModal('modal-produto');
+        carregarProdutos();
+        
+        // Limpar formulário
+        this.reset();
+        
+        showNotification('Produto cadastrado com sucesso!');
+      }
+    });
+    
+    // Simular pedidos em tempo real
+    setInterval(simularNovoPedido, Math.random() * 30000 + 30000);
+    
+    // Inicializar alguns pedidos
+    for (let i = 0; i < 3; i++) {
+      setTimeout(simularNovoPedido, i * 2000);
+    }
+    
+  } catch (error) {
+    console.error("Erro ao inicializar app administrativo:", error);
+    mostrarErro("Erro ao carregar o painel administrativo. Por favor, recarregue a página.");
+  }
+}
+
+// ============================================
+// FUNÇÕES DO APP ADMINISTRATIVO
+// ============================================
+function carregarProdutos() {
+  // Carregar produtos do localStorage ou usar os iniciais
+  let produtos = JSON.parse(localStorage.getItem('tionProdutos'));
+  if (!produtos || produtos.length === 0) {
+    produtos = produtosIniciais;
+    localStorage.setItem('tionProdutos', JSON.stringify(produtos));
+  }
+  
+  const tbody = document.getElementById('produtosTable');
+  tbody.innerHTML = '';
+  
+  produtos.forEach(produto => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${produto.nome}</td>
+      <td>${produto.descricao}</td>
+      <td>R$ ${produto.preco.toFixed(2)}</td>
+      <td><span style="color: ${produto.status === 'disponivel' ? '#2ecc71' : '#e74c3c'};">${produto.status === 'disponivel' ? 'Disponível' : 'Indisponível'}</span></td>
+      <td class="produto-actions">
+        <button class="btn-edit" onclick="editarProduto(${produto.id})">
+          <i class="fas fa-edit"></i> Editar
+        </button>
+        <button class="btn-delete" onclick="excluirProduto(${produto.id})">
+          <i class="fas fa-trash"></i> Excluir
+        </button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function simularNovoPedido() {
+  const pedidosContainer = document.getElementById('pedidosContainer');
+  const pedidoId = `TION${Date.now().toString().substr(-6)}`;
+  
+  // Selecionar cliente aleatório
+  const clienteAleatorio = usuarios.clientes[Math.floor(Math.random() * usuarios.clientes.length)];
+  
+  const itensPossiveis = [
+    { nome: "🍔 X-Burguer Supremo", preco: 18.90 },
+    { nome: "🥗 X-Salada Premium", preco: 22.50 },
+    { nome: "🥓 X-Tudo Completo", preco: 28.90 },
+    { nome: "🍗 Frango Crocante", preco: 21.00 },
+    { nome: "🥤 Refrigerante 500ml", preco: 8.50 },
+    { nome: "🍟 Porção de Fritas", preco: 16.90 }
+  ];
+  
+  // Selecionar 2-4 itens aleatórios
+  const numItens = Math.floor(Math.random() * 3) + 2;
+  const itens = [];
+  for (let i = 0; i < numItens; i++) {
+    const itemAleatorio = itensPossiveis[Math.floor(Math.random() * itensPossiveis.length)];
+    itens.push({...itemAleatorio}); // Clonar objeto
+  }
+  
+  const total = itens.reduce((sum, item) => sum + item.preco, 0);
+  
+  const pedidoCard = document.createElement('div');
+  pedidoCard.className = 'pedido-card novo';
+  pedidoCard.innerHTML = `
+    <div class="pedido-header">
+      <div class="pedido-id">#${pedidoId}</div>
+      <div class="pedido-status status-novo">NOVO</div>
+    </div>
+    <div class="pedido-cliente">
+      <h4>${clienteAleatorio.nome}</h4>
+      <p><i class="fas fa-phone"></i> ${clienteAleatorio.telefone}</p>
+      <p style="font-size: 11px; color: var(--text-gray); margin-top: 5px;">${clienteAleatorio.endereco}</p>
+    </div>
+    <div class="pedido-itens">
+      ${itens.map(item => `
+        <div class="pedido-item">
+          <span>${item.nome}</span>
+          <span>R$ ${item.preco.toFixed(2)}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="pedido-total">
+      <span>Total</span>
+      <span>R$ ${total.toFixed(2)}</span>
+    </div>
+    <div class="pedido-actions">
+      <button class="action-btn btn-aceitar" onclick="aceitarPedido(this)">
+        <i class="fas fa-check"></i> Aceitar
+      </button>
+      <button class="action-btn btn-pronto" onclick="prepararPedido(this)">
+        <i class="fas fa-clock"></i> Preparar
+      </button>
+    </div>
+  `;
+  
+  // Adicionar no início
+  pedidosContainer.insertBefore(pedidoCard, pedidosContainer.firstChild);
+  
+  // Notificação
+  showNotification(`Novo pedido recebido: #${pedidoId} - ${clienteAleatorio.nome}`);
+}
+
+function aceitarPedido(button) {
+  const card = button.closest('.pedido-card');
+  card.classList.remove('novo');
+  card.classList.add('em-preparo');
+  card.querySelector('.pedido-status').className = 'pedido-status status-preparo';
+  card.querySelector('.pedido-status').textContent = 'EM PREPARO';
+  
+  button.textContent = 'Preparando...';
+  button.disabled = true;
+  
+  showNotification('Pedido aceito com sucesso!');
+}
+
+function prepararPedido(button) {
+  const card = button.closest('.pedido-card');
+  card.classList.remove('em-preparo');
+  card.classList.add('pronto');
+  card.querySelector('.pedido-status').className = 'pedido-status status-pronto';
+  card.querySelector('.pedido-status').textContent = 'PRONTO';
+  
+  button.textContent = 'Pronto para entrega';
+  button.disabled = true;
+  
+  showNotification('Pedido marcado como pronto!');
+}
+
+function showNotification(message) {
+  // Criar notificação
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--gradient-red);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    animation: slideInRight 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  `;
+  
+  notification.innerHTML = `
+    <i class="fas fa-bell"></i> ${message}
+  `;
+  
+  document.body.appendChild(notification);
+  
+  // Remover após 5 segundos
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s';
+    setTimeout(() => notification.remove(), 300);
+  }, 5000);
+}
+
+// Funções de navegação
+function showSection(sectionId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+  
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  document.querySelector(`.nav-item[data-section="${sectionId}"]`).classList.add('active');
+}
+
+function showModal(modalId) {
+  document.getElementById(modalId).style.display = 'flex';
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = 'none';
+}
+
+function atualizarPedidos() {
+  // Recarregar pedidos (simulação)
+  showNotification('Pedidos atualizados!');
+}
+
+function editarProduto(id) {
+  // Carregar dados do produto
+  const produtos = JSON.parse(localStorage.getItem('tionProdutos') || '[]');
+  const produto = produtos.find(p => p.id === id);
+  
+  if (produto) {
+    // Preencher modal com dados do produto
+    document.getElementById('produtoNome').value = produto.nome;
+    document.getElementById('produtoDescricao').value = produto.descricao;
+    document.getElementById('produtoPreco').value = produto.preco;
+    document.getElementById('produtoStatus').value = produto.status;
+    
+    // Alterar comportamento do formulário para edição
+    const form = document.getElementById('formProduto');
+    const oldSubmit = form.onsubmit;
+    
+    form.onsubmit = function(e) {
+      e.preventDefault();
+      
+      // Atualizar produto
+      produto.nome = document.getElementById('produtoNome').value;
+      produto.descricao = document.getElementById('produtoDescricao').value;
+      produto.preco = parseFloat(document.getElementById('produtoPreco').value);
+      produto.status = document.getElementById('produtoStatus').value;
+      
+      // Salvar no localStorage
+      localStorage.setItem('tionProdutos', JSON.stringify(produtos));
+      
+      // Fechar modal e recarregar
+      closeModal('modal-produto');
+      carregarProdutos();
+      
+      // Restaurar comportamento original
+      form.onsubmit = oldSubmit;
+      form.reset();
+      
+      showNotification('Produto atualizado com sucesso!');
+    };
+    
+    // Mostrar modal
+    showModal('modal-produto');
+  }
+}
+
+function excluirProduto(id) {
+  if (confirm('Tem certeza que deseja excluir este produto?')) {
+    let produtos = JSON.parse(localStorage.getItem('tionProdutos') || '[]');
+    produtos = produtos.filter(p => p.id !== id);
+    localStorage.setItem('tionProdutos', JSON.stringify(produtos));
+    carregarProdutos();
+    showNotification('Produto excluído com sucesso!');
+  }
+}
+</script>
+</body>
+</html>
